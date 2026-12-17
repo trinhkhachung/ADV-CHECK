@@ -1,0 +1,132 @@
+[server] API: http://localhost:5191
+
+=== 1. Danh sach lich ban dau: GET /api/bookings -> HTTP 200 ===
+[
+  {
+    "id": 1,
+    "roomId": 1,
+    "roomName": "Phòng Sen",
+    "owner": "Nam",
+    "title": "Họp nhóm tuần",
+    "date": "2026-12-14",
+    "startTime": "09:00",
+    "endTime": "10:00"
+  },
+  {
+    "id": 3,
+    "roomId": 2,
+    "roomName": "Phòng Trúc",
+    "owner": "Hà",
+    "title": "Phỏng vấn",
+    "date": "2026-12-14",
+    "startTime": "13:30",
+    "endTime": "14:30"
+  },
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]
+
+=== 2. Kiem tra endpoint cu bi loai bo: DELETE /api/bookings/1 -> HTTP 404 ===
+{
+  "error": "Không tìm thấy"
+}
+
+=== 3. Huy lich lan 1 (xoa mem): PATCH /api/bookings/1/cancel -> HTTP 200 ===
+{
+  "ok": true
+}
+
+=== 4. Huy lich lan 2 cung id=1: PATCH /api/bookings/1/cancel -> HTTP 404 ===
+{
+  "error": "Không tìm thấy"
+}
+
+=== 5. Danh sach sau khi huy (khong con id=1): GET /api/bookings -> HTTP 200 ===
+[
+  {
+    "id": 3,
+    "roomId": 2,
+    "roomName": "Phòng Trúc",
+    "owner": "Hà",
+    "title": "Phỏng vấn",
+    "date": "2026-12-14",
+    "startTime": "13:30",
+    "endTime": "14:30"
+  },
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]
+
+=== 6. Danh sach theo owner=Nam (khong con id=1): GET /api/bookings?owner=Nam -> HTTP 200 ===
+[
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]
+
+=== 7. Dat lai dung khung gio cua lich vua huy (roomId=1, 2026-12-14, 09:00-10:00): POST /api/bookings -> HTTP 201 ===
+{
+  "ok": true
+}
+
+=== 8. Dat trung khung gio voi lich moi chua huy: POST /api/bookings -> HTTP 409 ===
+{
+  "error": "Phòng đã có người đặt trong giờ này"
+}
+
+=== 9. Danh sach sau khi dat lai: GET /api/bookings -> HTTP 200 ===
+[
+  {
+    "id": 4,
+    "roomId": 1,
+    "roomName": "Phòng Sen",
+    "owner": "Lan",
+    "title": "Đặt lại khung giờ sau khi hủy",
+    "date": "2026-12-14",
+    "startTime": "09:00",
+    "endTime": "10:00"
+  },
+  {
+    "id": 3,
+    "roomId": 2,
+    "roomName": "Phòng Trúc",
+    "owner": "Hà",
+    "title": "Phỏng vấn",
+    "date": "2026-12-14",
+    "startTime": "13:30",
+    "endTime": "14:30"
+  },
+  {
+    "id": 2,
+    "roomId": 3,
+    "roomName": "Phòng Mai",
+    "owner": "Nam",
+    "title": "Demo cho khách",
+    "date": "2026-12-15",
+    "startTime": "14:00",
+    "endTime": "15:30"
+  }
+]

@@ -1,0 +1,11 @@
+# Quy ước dự án starter-booking-app
+- Không cài thêm thư viện ngoài vào `package.json`; chỉ dùng React, Vite và API sẵn có của Node.
+- Toàn bộ nhãn giao diện, trạng thái rỗng và thông báo lỗi phải dùng tiếng Việt có dấu.
+- Màn mới gắn vào điều hướng `.app-nav` bằng nút `.nav-btn` trong `src/main.jsx`, không làm thay đổi hành vi 3 màn cũ (Phòng họp, Đặt phòng, Lịch của tôi).
+- Tái sử dụng hệ class và biến màu trong `src/styles.css` (`.booking-card`, `.empty-state`, `.status-text`, `.error-text`, `--primary`...), không thêm CSS framework.
+- Định dạng ngày giờ đồng nhất theo mẫu `Thứ X, DD/MM · HH:MM–HH:MM` (24h, dùng `·` và `–`) giống `src/MyBookings.jsx`.
+- Mọi danh sách lịch chỉ hiện lịch chưa hủy (`cancelled_at IS NULL`) và xếp tăng dần theo ngày rồi giờ bắt đầu.
+- Mọi màn tải dữ liệu phải hiển thị lời nhắn rõ ràng cho 3 trạng thái: đang tải, lỗi và danh sách rỗng.
+- Giữ nguyên định dạng JSON trả về của `/api/rooms` và `/api/bookings` (camelCase); nếu cần lọc thêm thì mở rộng bằng query param.
+- Màn chỉ xem (như tra cứu lịch cho lễ tân) không được có nút tạo, sửa, đổi giờ hay hủy lịch.
+- Chạy `npm run build` không lỗi sau khi hoàn tất thay đổi.

@@ -1,0 +1,4 @@
+{
+  "name": "todo-sprint",
+  "scripts": { "test": "node --test" }
+}
